@@ -616,7 +616,7 @@
 </div>
 
 <!-- Música de fundo: coloque o arquivo em ./Assets/musica.flac, relativo a este HTML -->
-<audio id="background-music" loop preload="auto">
+<audio id="background-music" autoplay loop preload="auto">
   <source src="./Assets/musica.flac" type="audio/flac">
   <!-- Fallback opcional para navegadores sem suporte a FLAC: descomente ao adicionar o arquivo
   <source src="./Assets/musica.mp3" type="audio/mpeg"> -->
@@ -731,21 +731,48 @@
      (o HTML5 <audio> já faz isso nativamente — só currentTime=0 ou
      .load() reiniciariam, e não usamos nenhum dos dois). */
   const backgroundMusic = document.getElementById("background-music");
-  const soundToggle = document.getElementById("sound-toggle");
-  const soundIcon = document.getElementById("sound-icon");
+const soundToggle = document.getElementById("sound-toggle");
+const soundIcon = document.getElementById("sound-icon");
 
-  if (backgroundMusic) backgroundMusic.volume = 0.35;
+if (backgroundMusic) {
+  backgroundMusic.volume = 0.35;
+}
 
-  let musicOn = false;
+let musicOn = false;
 
-  function setMusicIcon(on){
-    if (soundIcon) soundIcon.textContent = on ? "volume_up" : "volume_off";
-    if (soundToggle){
-      soundToggle.setAttribute("aria-label", on ? "Desligar música" : "Ligar música");
-      soundToggle.setAttribute("aria-pressed", on ? "true" : "false");
-    }
+function setMusicIcon(on) {
+  if (soundIcon) {
+    soundIcon.textContent = on ? "volume_up" : "volume_off";
   }
-  setMusicIcon(false);
+
+  if (soundToggle) {
+    soundToggle.setAttribute("aria-label", on ? "Desligar música" : "Ligar música");
+    soundToggle.setAttribute("aria-pressed", on ? "true" : "false");
+  }
+}
+
+// Tenta iniciar a música automaticamente
+async function startBackgroundMusic() {
+  if (!backgroundMusic) return;
+
+  try {
+    await backgroundMusic.play();
+
+    musicOn = true;
+    setMusicIcon(true);
+
+  } catch (error) {
+    console.log("Autoplay bloqueado. Aguardando interação do visitante.");
+
+    musicOn = false;
+    setMusicIcon(false);
+  }
+}
+
+setMusicIcon(false);
+
+// Inicia a tentativa de autoplay
+startBackgroundMusic();
 
   if (soundToggle && backgroundMusic){
     soundToggle.addEventListener("click", function(){
