@@ -241,7 +241,18 @@
   .btn-green{background:var(--green);color:var(--white);}
   .btn-cream{background:var(--cream);color:var(--ink);}
   .btn-lg{height:56px;font-size:1rem;width:100%;}
-
+  /* ---------- Botão principal: rota no Waze ---------- */
+  .waze-block{flex:1 1 100%;text-align:center;}
+  .btn-waze{background:#33CCFF;color:var(--ink);gap:0.6rem;letter-spacing:0.02em;text-align:center;}
+  .btn-waze svg{width:30px;height:30px;flex:none;}
+  .btn-waze:hover{opacity:0.92;}
+  .btn-waze:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink);}
+  .btn-waze:focus-visible{outline:3px solid var(--ink);outline-offset:3px;}
+  .btn-hint{font-family:'Rubik';font-weight:700;font-size:0.9rem;margin-top:0.55rem;}
+  .waze-help{font-size:0.8rem;opacity:0.75;margin-top:0.15rem;}
+  .waze-help a{display:inline-block;padding:0.5rem 0.7rem;font-weight:700;text-decoration:underline;}
+  @media (hover:hover) and (pointer:fine){ .waze-help{display:none;} }
+  
   /* ---------- RSVP ---------- */
   .alert{
     display:flex;gap:0.6rem;align-items:flex-start;
@@ -475,11 +486,26 @@
       <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3677.1338478793637!2d-43.30345!3d-22.834537!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x997b6f71974671%3A0xa72e29acfcf502f2!2sPede%20Bis%20-%20Casa%20de%20Festas!5e0!3m2!1spt-BR!2sbr!4v1789846731651!5m2!1spt-BR!2sbr" width="600" height="450" style="border:0;" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="Mapa do Pede Bis, Vila da Penha"></iframe>
     </div>
 
-    <div class="nav-buttons">
-      <a class="btn btn-blue" href="https://www.waze.com/pt-BR/live-map/directions/br/rj/pede-bis-casa-de-festas?navigate=yes&utm_campaign=default&utm_source=waze_website&utm_medium=lm_share_location&to=place.ChIJcUaXcW97mQAR8gL1_KwpLqc" target="_blank" rel="noopener noreferrer">
-        <span class="material-symbols-outlined" style="font-size:18px;">near_me</span>
-        Abrir no Waze
-      </a>
+        <div class="nav-buttons">
+      <div class="waze-block">
+        <a class="btn btn-waze btn-lg" id="btn-waze"
+           href="https://waze.com/ul?ll=-22.834537,-43.30345&amp;navigate=yes&amp;zoom=17">
+          <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <path d="M16 3C9.4 3 4.5 7.6 4.5 13.4c0 2.2.7 4.2 1.9 5.9-.3 1.6-1.2 2.9-2.2 3.9 2.1.2 4-.4 5.5-1.5 1.9 1 4 1.5 6.3 1.5 6.6 0 11.5-4.6 11.5-10.6C27.5 7.6 22.6 3 16 3z" fill="#fff" stroke="#1F1610" stroke-width="2.2" stroke-linejoin="round"/>
+            <circle cx="12.2" cy="12.2" r="1.7" fill="#1F1610"/>
+            <circle cx="19.8" cy="12.2" r="1.7" fill="#1F1610"/>
+            <path d="M11.5 16.3c1.2 1.8 3 2.7 4.5 2.7s3.3-.9 4.5-2.7" fill="none" stroke="#1F1610" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="11" cy="24.5" r="2.4" fill="#1F1610"/>
+            <circle cx="21" cy="24.5" r="2.4" fill="#1F1610"/>
+          </svg>
+          ABRIR ROTA NO WAZE
+        </a>
+        <p class="btn-hint">Toque aqui para chegar à festa</p>
+        <p class="waze-help">Não tem o Waze? Instale o aplicativo:<br>
+          <a href="https://play.google.com/store/apps/details?id=com.waze" target="_blank" rel="noopener noreferrer">Android</a>
+          <a href="https://apps.apple.com/app/id323229106" target="_blank" rel="noopener noreferrer">iPhone</a>
+        </p>
+      </div>
       <a class="btn btn-red" href="https://maps.app.goo.gl/1AT3XWyxeq3yNJpM8" target="_blank" rel="noopener noreferrer">
         <span class="material-symbols-outlined" style="font-size:18px;">map</span>
         Google Maps
